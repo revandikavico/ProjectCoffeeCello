@@ -1,12 +1,26 @@
+
+# Environment
 .env
 **/.env
+
+# Dependencies
 **/vendor/
 **/node_modules/
+
+# CodeIgniter writable
 **/writable/cache/*
 **/writable/logs/*
 **/writable/session/*
 **/writable/debugbar/*
+
+# Temporary files
 *.hprof
 java_pid*.hprof
+
+# Database backups
 /database-backup*.sql
 **/database-backup*.sql
+
+# Coffee Cello uploaded product images
+coffee-cello-app/public/uploads/products/*
+!coffee-cello-app/public/uploads/products/index.html
