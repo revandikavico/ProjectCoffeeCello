@@ -50,6 +50,7 @@ jobs:
           ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null
           ssh-keyscan -p "$VPS_PORT" "$VPS_HOST" >> ~/.ssh/known_hosts
 
+      
       - name: Deploy to VPS
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
@@ -58,6 +59,7 @@ jobs:
         run: |
           rsync -az --delete \
             --no-owner --no-group \
+            --no-times --no-perms \
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -p $VPS_PORT" \
             --exclude='.env' \
             --exclude='.git/' \
@@ -66,6 +68,7 @@ jobs:
             --exclude='public/uploads/products/' \
             coffee-cello-app/ \
             "$VPS_USER@$VPS_HOST:/var/www/ProjectCoffeeCello/coffee-cello-app/"
+
 
       - name: Install Production Dependencies
         env:
